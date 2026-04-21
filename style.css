@@ -1,0 +1,254 @@
+
+:root {
+  --bosforo-dark: #050a14;
+  --bosforo-gradient: radial-gradient(circle at center, #0a1f33 0%, #050a14 100%);
+  --cobalto-glass: rgba(0, 71, 171, 0.15);
+  --gold-accent: #d4af37;
+  --gold-shadow: rgba(212, 175, 55, 0.4);
+  --text-light: #e0e0e0;
+  --text-muted: rgba(224, 224, 224, 0.8);
+
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-shine: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background-color: var(--bosforo-dark);
+  color: var(--text-light);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.glass {
+  background: var(--cobalto-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+.playfair { font-family: 'Playfair Display', serif; }
+.accent { color: var(--gold-accent); }
+
+.btn {
+  padding: 0.8rem 2rem;
+  border-radius: 50px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+  transition: var(--transition);
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.btn-primary {
+  background: var(--gold-accent);
+  color: #000;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px var(--gold-shadow);
+}
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--gold-accent);
+  color: var(--gold-accent);
+}
+
+.btn-outline:hover {
+  background: var(--gold-accent);
+  color: #000;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-light);
+  border-color: rgba(255, 255, 255, 0.2);
+  margin-left: 1rem;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.navbar {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 1100px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 2.5rem;
+  z-index: 1000;
+  border-radius: 40px 40px 15px 15px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--text-light);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: var(--transition);
+}
+
+.nav-links a:hover { color: var(--gold-accent); }
+
+.hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bosforo-gradient);
+  padding: 20px;
+}
+
+.glass-arc {
+  padding: 4rem 2rem;
+  border-radius: 120px 120px 30px 30px;
+  border-color: rgba(212, 175, 55, 0.2);
+  text-align: center;
+  max-width: 800px;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.2;
+}
+
+.section { padding: 80px 10%; }
+
+.section-title {
+  text-align: center; 
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 3.5rem;
+  letter-spacing: 2px;
+}
+
+.experience-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2.5rem;
+  padding: 2rem 0;
+}
+
+.card {
+  position: relative;
+  padding: 3rem 2rem;
+  text-align: center;
+  transition: var(--transition);
+  overflow: hidden;
+  border-radius: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(0, 71, 171, 0.1));
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  border-color: var(--gold-accent);
+  box-shadow: 0 15px 40px rgba(0, 71, 171, 0.4);
+}
+
+.card-icon {
+  font-size: 3rem;
+  background: rgba(212, 175, 55, 0.1);
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--gold-accent);
+  transition: var(--transition);
+}
+
+.card:hover .card-icon {
+  background: var(--gold-accent);
+  transform: rotateY(360deg);
+}
+
+.card h3 {
+  font-size: 1.8rem;
+  letter-spacing: 1px;
+}
+
+.card p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: var(--glass-shine);
+  transform: rotate(45deg);
+  transition: 0.6s;
+  pointer-events: none;
+}
+
+.card:hover::before {
+  left: -10%; top: -10%;
+}
+
+.footer {
+  margin-top: 100px;
+  padding: 4rem 10% 2rem;
+  border-radius: 100px 100px 0 0;
+  border-top: 1px solid var(--gold-accent);
+  background: linear-gradient(to top, #03070d, var(--cobalto-glass));
+}
+
+.footer-bottom {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--glass-border);
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+.pattern-overlay {
+  position: fixed;
+  inset: 0;
+  background-image: url('https://www.transparenttextures.com/patterns/islamic-art.png');
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .navbar { padding: 0.8rem 1.5rem; }
+  .btn-secondary { margin-left: 0; margin-top: 10px; }
+  .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+}
